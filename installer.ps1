@@ -2,7 +2,7 @@ $ErrorActionPreference = "Stop"
 
 $AppName = "agy-statusline-go"
 $Repo = "Sheldonsix/agy-statusline-go"
-$InstallDir = if ($env:AGY_STATUSLINE_INSTALL_DIR) { $env:AGY_STATUSLINE_INSTALL_DIR } else { Join-Path $HOME ".localin" }
+$InstallDir = if ($env:AGY_STATUSLINE_INSTALL_DIR) { $env:AGY_STATUSLINE_INSTALL_DIR } else { Join-Path $HOME ".local\bin" }
 $Artifact = "$AppName-windows-amd64.zip"
 $Url = "https://github.com/$Repo/releases/latest/download/$Artifact"
 
@@ -22,7 +22,7 @@ try {
     $ConfigPath = Join-Path $ConfigDir "config.json"
     New-Item -ItemType Directory -Force -Path $ConfigDir | Out-Null
     if (-not (Test-Path $ConfigPath)) {
-        Copy-Item -Path (Join-Path $TempDir "examplesconfig.json") -Destination $ConfigPath
+        Copy-Item -Path (Join-Path $TempDir "examples\config.json") -Destination $ConfigPath
         Write-Host "Created default config: $ConfigPath"
     } else {
         Write-Host "Config already exists: $ConfigPath"

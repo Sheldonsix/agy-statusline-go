@@ -5,10 +5,8 @@ APP_NAME="agy-statusline-go"
 REPO="Sheldonsix/agy-statusline-go"
 INSTALL_DIR="${AGY_STATUSLINE_INSTALL_DIR:-"$HOME/.local/bin"}"
 
-say() { printf '%s
-' "$1"; }
-fail() { printf 'error: %s
-' "$1" >&2; exit 1; }
+say() { printf '%s\n' "$1"; }
+fail() { printf 'error: %s\n' "$1" >&2; exit 1; }
 need_cmd() { command -v "$1" >/dev/null 2>&1 || fail "required command not found: $1"; }
 
 detect_target() {
