@@ -1,0 +1,110 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  BIN_NAME: agy-statusline-go
+
+jobs:
+  verify:
+    name: Verify
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: Check formatting
+        run: test -z "$(gofmt -l .)"
+      - name: Run vet
+        run: go vet ./...
+      - name: Run tests
+        run: go test -race ./...
+
+  build:
+    name: Build ${{ matrix.goos }}-${{ matrix.goarch }}
+    needs: verify
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { goos: linux, goarch: amd64, archive: tar.gz, binary: agy-statusline-go }
+          - { goos: linux, goarch: arm64, archive: tar.gz, binary: agy-statusline-go }
+          - { goos: darwin, goarch: amd64, archive: tar.gz, binary: agy-statusline-go }
+          - { goos: darwin, goarch: arm64, archive: tar.gz, binary: agy-statusline-go }
+          - { goos: windows, goarch: amd64, archive: zip, binary: agy-statusline-go.exe }
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: Build binary
+        env:
+          CGO_ENABLED: "0"
+          GOOS: ${{ matrix.goos }}
+          GOARCH: ${{ matrix.goarch }}
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          VERSION="${VERSION:-0.1.0}"
+          go build -trimpath -ldflags "-s -w -X main.version=${VERSION}" -o "dist/bin/${{ matrix.binary }}" .
+      - name: Package Unix archive
+        if: matrix.archive == 'tar.gz'
+        run: |
+          set -euo pipefail
+          artifact="${BIN_NAME}-${{ matrix.goos }}-${{ matrix.goarch }}"
+          mkdir -p "dist/${artifact}/examples"
+          cp "dist/bin/${{ matrix.binary }}" "dist/${artifact}/${BIN_NAME}"
+          cp README.md "dist/${artifact}/README.md"
+          cp examples/config.json "dist/${artifact}/examples/config.json"
+          tar -czf "dist/${artifact}.tar.gz" -C "dist/${artifact}" .
+      - name: Package Windows archive
+        if: matrix.archive == 'zip'
+        run: |
+          set -euo pipefail
+          artifact="${BIN_NAME}-${{ matrix.goos }}-${{ matrix.goarch }}"
+          mkdir -p "dist/${artifact}/examples"
+          cp "dist/bin/${{ matrix.binary }}" "dist/${artifact}/${{ matrix.binary }}"
+          cp README.md "dist/${artifact}/README.md"
+          cp examples/config.json "dist/${artifact}/examples/config.json"
+          (cd "dist/${artifact}" && zip -rq "../${artifact}.zip" .)
+      - name: Upload archive
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ env.BIN_NAME }}-${{ matrix.goos }}-${{ matrix.goarch }}
+          path: dist/${{ env.BIN_NAME }}-${{ matrix.goos }}-${{ matrix.goarch }}.${{ matrix.archive }}
+          if-no-files-found: error
+
+  release:
+    name: Publish GitHub Release
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Download all artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: release-assets
+          merge-multiple: true
+      - name: Copy installers
+        run: |
+          cp installer.sh release-assets/installer.sh
+          cp installer.ps1 release-assets/installer.ps1
+      - name: Create Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: release-assets/*
+          generate_release_notes: true

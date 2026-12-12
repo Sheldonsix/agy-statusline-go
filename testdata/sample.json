@@ -1,0 +1,80 @@
+{
+    "cwd": "/Users/liurenxiang/Desktop/my-code/rust-course/agy-statusline-rs",
+    "session_id": "ce2a6682-65a2-4b3d-8354-a32ca28d3cd7",
+    "conversation_id": "ce2a6682-65a2-4b3d-8354-a32ca28d3cd7",
+    "transcript_path": "/Users/liurenxiang/.gemini/antigravity/brain/ce2a6682-65a2-4b3d-8354-a32ca28d3cd7/.system_generated/logs/transcript.jsonl",
+    "model": {
+        "id": "Gemini 3.1 Pro (High)",
+        "display_name": "Gemini 3.1 Pro (High)"
+    },
+    "workspace": {
+        "current_dir": "/Users/liurenxiang/Desktop/my-code/rust-course/agy-statusline-rs",
+        "project_dir": "/Users/liurenxiang/Desktop/my-code/rust-course/agy-statusline-rs"
+    },
+    "version": "1.0.14",
+    "context_window": {
+        "total_input_tokens": 1131,
+        "total_output_tokens": 1385,
+        "context_window_size": 1048576,
+        "used_percentage": 0.10786056518554688,
+        "remaining_percentage": 99.89213943481445,
+        "current_usage": {
+            "input_tokens": 20310,
+            "output_tokens": 1380,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0
+        }
+    },
+    "exceeds_200k_tokens": false,
+    "product": "antigravity",
+    "quota": {
+        "claude-opus-4-6-thinking": {
+            "remaining_fraction": 1,
+            "reset_time": "2026-07-27T12:09:00Z",
+            "reset_in_seconds": 604767
+        },
+        "claude-sonnet-4-6": {
+            "remaining_fraction": 1,
+            "reset_time": "2026-07-27T12:09:00Z",
+            "reset_in_seconds": 604767
+        },
+        "gemini-3-flash-agent": {
+            "remaining_fraction": 1,
+            "reset_time": "2026-07-27T12:09:00Z",
+            "reset_in_seconds": 604767
+        },
+        "gemini-3.1-pro-low": {
+            "remaining_fraction": 0.95166665,
+            "reset_time": "2026-07-27T11:46:41Z",
+            "reset_in_seconds": 603428
+        },
+        "gemini-3.5-flash-extra-low": {
+            "remaining_fraction": 1,
+            "reset_time": "2026-07-27T12:09:00Z",
+            "reset_in_seconds": 604767
+        },
+        "gemini-3.5-flash-low": {
+            "remaining_fraction": 1,
+            "reset_time": "2026-07-27T12:09:00Z",
+            "reset_in_seconds": 604767
+        },
+        "gemini-pro-agent": {
+            "remaining_fraction": 0.95166665,
+            "reset_time": "2026-07-27T11:46:41Z",
+            "reset_in_seconds": 603428
+        },
+        "gpt-oss-120b-medium": {
+            "remaining_fraction": 1,
+            "reset_time": "2026-07-27T12:09:00Z",
+            "reset_in_seconds": 604767
+        }
+    },
+    "agent_state": "idle",
+    "vcs": {
+        "type": "git"
+    },
+    "sandbox": {
+        "enabled": false
+    },
+    "email": "mailto:ansudanu4929@gmail.com "
+}
